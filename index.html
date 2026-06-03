@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MuradProshnik</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://aboba123-prog.github.io/Ashan-Pro.github.io/img/ChatGPT%20Image%2016%20%D0%BC%D0%B0%D1%80.%202026%20%D0%B3.,%2020_22_34.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>MuradPro</h1>
+    </div>
+
+    <div class="search-wrapper glass">
+        <div id="clock">00:00:00</div>
+
+        <div class="search-box-wrapper">
+            <div class="search-indicator" id="searchIndicator"></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Введите запрос..." autocomplete="off">
+                <button onclick="search()">Поиск</button>
+                <button onclick="startVoiceSearch()">🎙️</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="suggestions" class="suggestions glass"></div>
+
+    <h4>Выбор поисковика или ИИ</h4>
+    <div class="label-wrapper glass">
+        <div class="label-indicator" id="labelIndicator"></div>
+        <div id="currentEngineLabel" class="engine-label">Google</div>
+    </div>
+
+    <div class="engines glass">
+        <div class="engine-indicator" id="engineIndicator"></div>
+
+        <div class="engine-card active" onclick="setEngine('google', this)">
+            <img src="https://www.google.com/favicon.ico" width="25" alt="Google">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('yandex', this)">
+            <img src="https://yandex.ru/favicon.ico" width="25" alt="Yandex">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('duckduckgo', this)">
+            <img src="https://duckduckgo.com/favicon.ico" width="25" alt="DuckDuckGo">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('bing', this)">
+            <img src="https://www.bing.com/favicon.ico" width="25" alt="Bing">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('yahoo', this)">
+            <img src="https://search.yahoo.com/favicon.ico" width="25" alt="Yahoo">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('perplexity', this)">
+            <img src="https://www.perplexity.ai/favicon.ico" width="25" alt="Perplexity">
+        </div>
+
+        <div class="engine-card" onclick="setEngine('you', this)">
+            <img src="https://you.com/favicon.ico" width="25" alt="You">
+        </div>
+    </div>
+
+    <h4>Темы</h4>
+
+    <div class="controls glass">
+        <div class="controls-indicator" id="controlsIndicator"></div>
+
+        <button onclick="toggleTheme(this)">Тема</button>
+        <button onclick="document.getElementById('bgUpload').click()">Загрузить Обои</button>
+        <button onclick="openSystemWallpapers()">Системные Обои</button>
+        <button onclick="resetBackground()">Стиль по умолчанию</button>
+
+        <input type="file" id="bgUpload" accept="image/*" hidden="">
+    </div>
+
+    <div class="system-wallpapers glass" id="systemWallpapers">
+        <div class="wallpaper" onclick="setSystemWallpaper(0)"></div>
+        <div class="wallpaper" onclick="setSystemWallpaper(1)"></div>
+        <div class="wallpaper" onclick="setSystemWallpaper(2)"></div>
+        <div class="wallpaper" onclick="setSystemWallpaper(3)"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
